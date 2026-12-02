@@ -1,96 +1,76 @@
 import React from 'react'
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import  avatar from '../Images/avatar.png'
+import { Link } from 'react-router-dom'
+import churchLeader from '../Images/lead.jpg'
+import './Leaders.css'
 
+const pastors = [
+  { name: 'Pastor Vuyo Gcilishe', role: 'Senior Pastor', initials: 'VG' },
+  { name: 'Pastor Stan Makwara', role: 'Associate Pastor', initials: 'SM' },
+  { name: 'Pastor Nigel', role: 'Associate Pastor', initials: 'PN' },
+]
 
-const AboutUs = () => {
+const elders = [
+  { name: 'Tata Dumani Domo', role: 'Elder', initials: 'DD' },
+  { name: 'Tata Galili Mthinkhulu', role: 'Elder', initials: 'GM' },
+  { name: 'Tata Phoko', role: 'Elder', initials: 'TP' },
+]
+
+const LeaderGroup = ({ id, title, description, leaders }) => (
+  <section className="leaders-group" aria-labelledby={id}>
+    <header className="leaders-group-header">
+      <p className="leaders-eyebrow">Serving our church</p>
+      <h2 id={id}>{title}</h2>
+      <p>{description}</p>
+    </header>
+    <div className="leaders-grid">
+      {leaders.map(({ name, role, initials }) => (
+        <article className="leader-card" key={name}>
+          <div className="leader-monogram" aria-hidden="true">{initials}</div>
+          <p className="leader-role">{role}</p>
+          <h3>{name}</h3>
+        </article>
+      ))}
+    </div>
+  </section>
+)
+
+const Leaders = () => {
   return (
-    <>
-    
-    {/* <div style={{width:'80%'}}> */}
-    <div className="container" style={{marginTop:'3em', marginBottom:'5em'}}>
-      <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>Church Elders</h1>
-      <h1>
-        <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-      </h1>
-      <h4 className="aboutUs" style={{textAlign: 'center', margin: 'auto',marginTop:'1em', width:'80%'}}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae, impedit! Assumenda dolorum, praesentium modi debitis autem consequuntur officiis sint consequatur a temporibus repellendus distinctio nemo error iusto quas perferendis aspernatur.
-            </h4>
-    </div>
-    <div style={{marginTop:'8em',width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-            <Row style={{marginTop:'3em'}}>
-                <Col sm={3} style={{margin:"auto", marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={avatar} alt="" style={{maxWidth:'300px',borderRadius:"50%", minWidth:"300px", maxHeight:"300px",  minHeight:"300px"}}/>
-                    <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Pastor Vuyo Gcilishe</h1>
-                    <h4 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Senior Pastor</h4>
-
-                    <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illo ratione deleniti dolorum unde autem quia libero. Repellendus, ducimus tempore facere numquam repellat, quas fuga sapiente doloribus ut, quis unde modi?
-                    </p>
-                </Col>
-                <Col sm={3} style={{margin:"auto",marginBottom:'5em', marginTop:'3em'}}>
-                <img src={avatar} alt="" style={{maxWidth:'300px',borderRadius:"50%", minWidth:"300px", maxHeight:"300px",  minHeight:"300px"}}/>
-                <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Pastor Stan Makwara</h1>
-                <h4 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Associate Pastor</h4>
-
-                    <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                        Adipisicing elit. Illo ratione deleniti dolorum unde autem quia libero. Repellendus, ducimus tempore facere numquam repellat, quas fuga sapiente doloribus ut, quis unde modi?
-                    </p>
-                </Col>
-                <Col sm={3} style={{margin:"auto",marginBottom:'5em', marginTop:'3em'}}>
-                <img src={avatar} alt="" style={{maxWidth:'300px',borderRadius:"50%", minWidth:"300px", maxHeight:"300px",  minHeight:"300px"}}/>
-                
-                <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Pastor Nigel</h1>
-                <h4 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Associate Pastor</h4>
-
-                    <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing utem quia libero. Repellendus, ducimus tempore facere numquam repellat, quas fuga sapiente doloribus ut, quis unde modi?
-                    </p>
-                </Col>
-                
-            </Row>
-    </div>
-
-    <div style={{backgroundColor:'#f8f8f8'}}>
-        <div style={{backgroundColor:'#f8f8f8', marginTop:'2em',width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-
-            <Row style={{marginTop:'3em'}}>
-                <Col sm={3} style={{margin:"auto", marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={avatar} alt="" style={{maxWidth:'300px',borderRadius:"50%", minWidth:"300px", maxHeight:"300px",  minHeight:"300px"}}/>
-                    <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Tata Dumani Domo</h1>
-                    <h4 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Elder</h4>
-
-                    <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Illo ratione deleniti dolorum unde autem quia libero. Repellendus, ducimus tempore facere numquam repellat, quas fuga sapiente doloribus ut, quis unde modi?
-                    </p>
-                </Col>
-                <Col sm={3} style={{margin:"auto",marginBottom:'5em', marginTop:'3em'}}>
-                <img src={avatar} alt="" style={{maxWidth:'300px',borderRadius:"50%", minWidth:"300px", maxHeight:"300px",  minHeight:"300px"}}/>
-                <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Tata Galili Mthinkhulu</h1>
-                <h4 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Elder</h4>
-
-                    <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                        Lorem ipsum dolor sit amet, consectetur ad unde autem quia libero. Repellendus, ducimus tempore facere numquam repellat, quas fuga sapiente doloribus ut, quis unde modi?
-                    </p>
-                </Col>
-                <Col sm={3} style={{margin:"auto",marginBottom:'5em', marginTop:'3em'}}>
-                <img src={avatar} alt="" style={{maxWidth:'300px',borderRadius:"50%", minWidth:"300px", maxHeight:"300px",  minHeight:"300px"}}/>
-                
-                <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Tata Phoko</h1>
-                <h6 className="minHead" style={{textAlign: 'center', color: '#464646',}}>Elder</h6>
-
-                    <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                        Lorem ipsum dolor dipisicing elit. Illo ratione deleniti dolorum unde autem quia libero. Repellendus, ducimus tempore facere numquam repellat, quas fuga sapiente doloribus ut, quis unde modi?
-                    </p>
-                </Col>
-                
-            </Row>
+    <main className="leaders-page">
+      <section className="leaders-hero" aria-labelledby="leaders-title">
+        <div className="leaders-hero-copy">
+          <p className="leaders-eyebrow">Our leadership</p>
+          <h1 id="leaders-title">People who serve our church</h1>
+          <p>
+            Meet the pastors and elders who help guide and care for the Zukolwakhe church community.
+          </p>
         </div>
-    </div>
-    
-    </>
+        <img src={churchLeader} alt="A pastor preaching to the church congregation" />
+      </section>
+
+      <LeaderGroup
+        id="pastoral-team"
+        title="Pastoral team"
+        description="Our pastors serve the church and support its life and ministry."
+        leaders={pastors}
+      />
+      <LeaderGroup
+        id="church-elders"
+        title="Church elders"
+        description="Our elders help care for and serve the church community."
+        leaders={elders}
+      />
+
+      <section className="leaders-contact">
+        <div>
+          <p className="leaders-eyebrow">Connect with us</p>
+          <h2>We’re here to help.</h2>
+          <p>Reach out to the church with a question or to get in touch with our team.</p>
+        </div>
+        <Link to="/contact" className="leaders-contact-link">Contact the church <span aria-hidden="true">→</span></Link>
+      </section>
+    </main>
   )
 }
 
-export default AboutUs
+export default Leaders

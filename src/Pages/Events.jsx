@@ -1,135 +1,83 @@
 import React from 'react'
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Carousel from 'react-bootstrap/Carousel';
-import { Fragment } from 'react';
+import { Link } from 'react-router-dom'
+import service from '../Images/zkservice.jpg'
+import worship from '../Images/worship2.jpg'
 import kids from '../Images/kids.jpg'
-import zklworship from '../Images/worship2.jpg'
 import youth from '../Images/youth1.jpg'
-const MissionStatement = () => {
+import './Events.css'
+
+const gatherings = [
+  {
+    title: 'Worship together',
+    category: 'Worship',
+    description: 'Gather as a church family for music, praise and encouragement.',
+    image: worship,
+    alt: 'The church congregation gathered for worship',
+  },
+  {
+    title: 'Growing together',
+    category: 'Youth',
+    description: 'Young people spending time together and growing in faith.',
+    image: youth,
+    alt: 'Young people gathered together at church',
+  },
+  {
+    title: 'A place for every age',
+    category: 'Kids',
+    description: 'Children sharing time together as part of the church community.',
+    image: kids,
+    alt: 'Children gathered together at church',
+  },
+]
+
+const Events = () => {
   return (
-    <Fragment> 
-        <div className="container" style={{marginTop:'3em'}}>
-            <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: '100'}}>Recent/Upcoming Events</h1>
-            <h1 >
-                <hr className="hrline" style={{borderTop:'5px solid',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-            </h1>
-            <h4 className="eventStatement" style={{textAlign: 'center', margin: 'auto',marginTop:'2em', width:'80%'}}>
-            "Lorem ipsum sit amet, consectetur tempor incididunt ut labore
-            et dolore magna. Ut enim ad minim veniam, quis nostrudris nisi ut
-            a occaeca, sunt in culpa mollit anim id est laborum."
-            </h4>
+    <main className="events-page">
+      <section className="events-intro">
+        <div className="events-intro-copy">
+          <p className="events-eyebrow">Life together</p>
+          <h1>Gather, celebrate, grow.</h1>
+          <p>
+            From shared worship to time spent together, discover a little of life
+            at Zukolwakhe Church.
+          </p>
+          <Link className="events-button" to="/events/archive">
+            Explore event highlights <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        <Container>
-            <Row>
-                <Col sm={3}>
-                    <Carousel style={{margin: 'auto', marginTop:'4em', marginBottom:"5em", textShadow: '2px 2px black', height:"240px"}} >
-                        <Carousel.Item >
-                            <img className="imgobj1" src={kids} alt="First slide" style={{maxWidth: '100%', maxHeight:'260px', minHeight:'260px', objectFit:'cover', objectPosition: '100% 0' }} />
-                        <Carousel.Caption>
-                            <h3>First slide label</h3>
-                            <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
-                        </Carousel.Caption>
-                        </Carousel.Item>
-                        <Carousel.Item>
-                            <img className="d-block w-100" src={youth} alt="Second slide" style={{maxWidth: '100%', maxHeight:'260px', minHeight:'100%', objectFit:'cover', objectPosition: '100% 0', }}/>
+        <div className="events-intro-image">
+          <img src={service} alt="Members of Zukolwakhe Church gathered for a service" />
+        </div>
+      </section>
 
-                            <Carousel.Caption>
-                                <h3>Second slide label</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                        <Carousel.Item style={{maxHeight:'300px'}}>
-                            <img className="d-block w-100" src={zklworship} alt="Third slide" style={{maxWidth: '100%', maxHeight:'260px', minHeight:'260px', objectFit:'cover', objectPosition: '100% 0' }}/>
-                            <Carousel.Caption>
-                                <h3>Third slide label</h3>
-                                <p>
-                                    Praesent commodo cursus magna, vel scelerisque nisl consectetur.
-                                </p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                    </Carousel>
-                </Col>
+      <section className="events-gatherings" aria-labelledby="events-gatherings-title">
+        <header className="events-section-heading">
+          <p className="events-eyebrow">A church family</p>
+          <h2 id="events-gatherings-title">Moments that bring us together</h2>
+          <p>Worship, fellowship and community are part of our life together.</p>
+        </header>
 
-                <Col sm={6}>
-                    <Carousel style={{maxWidth: '100%', margin: 'auto', marginTop:'3em', marginBottom:"5em", textShadow: '2px 2px black'}} >
-                        <Carousel.Item style={{maxHeight:'300px'}}>
-                            <img className="imgobj1" src={kids} alt="First slide" style={{maxWidth: '100%', minHeight:'100%', objectFit:'cover', objectPosition: '100% 0' }}/>
-                            {/* , objectFit:'cover', objectPosition: '100% 0'}} */}
-                            <Carousel.Caption>
-                                <h3>First slide label</h3>
-                                <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                        <Carousel.Item style={{maxHeight:'300px'}}>
-                            <img
-                            className="d-block w-100"
-                            src={youth}
-                            alt="Second slide"
-                            style={{maxWidth: '100%', minHeight:'100%', objectFit:'cover', objectPosition: '100% 0', }}
-                            />
-
-                            <Carousel.Caption>
-                                <h3>Second slide label</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                        <Carousel.Item style={{maxHeight:'300px'}}>
-                            <img
-                            className="d-block w-100"
-                            src={zklworship}
-                            alt="Third slide"
-                            />
-
-                            <Carousel.Caption>
-                            <h3>Third slide label</h3>
-                            <p>
-                                Praesent commodo cursus magna, vel scelerisque nisl consectetur.
-                            </p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                    </Carousel>
-                </Col>
-                <Col sm={3}>
-                <Carousel style={{margin: 'auto', marginTop:'4em', marginBottom:"5em", textShadow: '2px 2px black', height:"240px"}} >
-                        <Carousel.Item >
-                            <img className="imgobj1" src={kids} alt="First slide" style={{maxWidth: '100%', maxHeight:'260px', minHeight:'260px', objectFit:'cover', objectPosition: '100% 0' }} />
-                        <Carousel.Caption>
-                            <h3>First slide label</h3>
-                            <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
-                        </Carousel.Caption>
-                        </Carousel.Item>
-                        <Carousel.Item>
-                            <img className="d-block w-100" src={youth} alt="Second slide" style={{maxWidth: '100%', maxHeight:'260px', minHeight:'100%', objectFit:'cover', objectPosition: '100% 0', }}/>
-
-                            <Carousel.Caption>
-                                <h3>Second slide label</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                        <Carousel.Item style={{maxHeight:'300px'}}>
-                            <img className="d-block w-100" src={zklworship} alt="Third slide" style={{maxWidth: '100%', maxHeight:'260px', minHeight:'260px', objectFit:'cover', objectPosition: '100% 0' }}/>
-                            <Carousel.Caption>
-                                <h3>Third slide label</h3>
-                                <p>
-                                    Praesent commodo cursus magna, vel scelerisque nisl consectetur.
-                                </p>
-                            </Carousel.Caption>
-                        </Carousel.Item>
-                    </Carousel>
-                </Col>
-            </Row>
-            <Row>
-          <div className="minButton" style={{textAlign: 'center', margin:'auto', width:'250px', borderColor:'#307672'}}>
-                <p style={{textAlign: 'center', margin:'auto'}}><a href="/whatshappening" style={{textDecoration: 'none', color:'#307672'}}>See More</a></p>
+        <div className="events-gatherings-grid">
+          {gatherings.map(({ title, category, description, image, alt }) => (
+            <article className="events-gathering-card" key={title}>
+              <img src={image} alt={alt} loading="lazy" />
+              <div className="events-gathering-copy">
+                <p className="events-gathering-category">{category}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </div>
-          </Row>
-        </Container>
-        
-        
-    </Fragment>
+            </article>
+          ))}
+        </div>
+
+        <div className="events-archive-link">
+          <Link className="events-button events-button-outline" to="/events/archive">
+            See event highlights <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+    </main>
   )
 }
 
-export default MissionStatement
+export default Events

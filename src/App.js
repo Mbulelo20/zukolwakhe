@@ -1,4 +1,4 @@
-import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
+import {BrowserRouter as Router, Routes, Route, Navigate} from 'react-router-dom';
 
 import Navbar from './Components/Nav'
 import Footer from './Components/Footer'
@@ -25,7 +25,8 @@ function App() {
         <Route exact path="/events" element={<Events/>} />
         <Route exact path="/mission" element={<MissionStatement/>} />
         <Route exact path="/zukolwakhe" element={<AboutUs/>} />
-        <Route exact path="/whatshappening" element={<OurEvents/>} />
+        <Route path="/events/archive" element={<OurEvents/>} />
+        <Route path="/whatshappening" element={<Navigate to="/events/archive" replace />} />
         <Route exact path="/worship" element={<Worship/>} />
         <Route exact path="/leaders" element={<Leaders/>} />
         <Route exact path="/contact" element={<Form/>} />

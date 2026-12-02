@@ -1,0 +1,186 @@
+.ministries-page {
+  background: #f7f5f1;
+  color: #292b29;
+}
+
+.ministries-page-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 4.5rem 24px 5rem;
+}
+
+.ministries-page-header {
+  max-width: 720px;
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+
+.ministries-eyebrow,
+.ministries-card-category {
+  color: #83562f;
+  font-size: .77rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.ministries-eyebrow {
+  margin-bottom: .65rem;
+}
+
+.ministries-page .abt {
+  margin: 0;
+  color: #292b29;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.ministries-intro {
+  margin: 1rem auto 0;
+  color: #65635f;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.ministries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ministries-card {
+  overflow: hidden;
+  border: 1px solid #e8e3dc;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(40, 35, 29, .06);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.ministries-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(40, 35, 29, .12);
+}
+
+.ministries-card-image {
+  position: relative;
+  overflow: hidden;
+  background: #ded8ce;
+}
+
+.ministries-card-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  content: "";
+  background: linear-gradient(0deg, rgba(20, 26, 23, .42), transparent);
+  pointer-events: none;
+}
+
+.ministries-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.ministries-card:hover .ministries-card-image img {
+  transform: scale(1.035);
+}
+
+.ministries-card-number {
+  position: absolute;
+  z-index: 1;
+  bottom: .9rem;
+  left: 1.2rem;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.ministries-card-content {
+  display: flex;
+  min-height: 245px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem 1.6rem 1.6rem;
+}
+
+.ministries-card-category {
+  margin-bottom: .55rem;
+  font-size: .68rem;
+  letter-spacing: .13em;
+}
+
+.ministries-card-content h2 {
+  margin: 0 0 .65rem;
+  color: #292b29;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+  font-weight: 500;
+}
+
+.ministries-card-description {
+  margin: 0 0 1.2rem;
+  color: #65635f;
+  font-size: .96rem;
+  line-height: 1.7;
+}
+
+.ministries-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: auto;
+  color: #307672;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ministries-card-link span {
+  transition: transform .2s ease;
+}
+
+.ministries-card-link:hover,
+.ministries-card-link:focus-visible {
+  color: #225b57;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ministries-card-link:hover span,
+.ministries-card-link:focus-visible span {
+  transform: translateX(3px);
+}
+
+@media (max-width: 767.98px) {
+  .ministries-page-inner {
+    padding: 3rem 20px;
+  }
+
+  .ministries-page-header {
+    margin-bottom: 2rem;
+  }
+
+  .ministries-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .ministries-card-content {
+    min-height: 220px;
+    padding: 1.25rem 1.3rem 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ministries-card,
+  .ministries-card-image img,
+  .ministries-card-link span {
+    transition: none;
+  }
+}

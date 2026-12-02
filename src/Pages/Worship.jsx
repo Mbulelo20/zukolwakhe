@@ -1,139 +1,88 @@
 import React from 'react'
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import  cel4 from '../Images/celebration3.jpg'
-import  worship from '../Images/worship.jpg'
-import  worship22 from '../Images/worship22.jpg'
+import { Link } from 'react-router-dom'
+import celebration from '../Images/celebration3.jpg'
+import worshipTeam from '../Images/worship.jpg'
+import worshipGathering from '../Images/worship3.jpg'
+import worshipWide from '../Images/worship22.jpg'
+import worshipVideo from '../video/worship.mp4'
+import './Worship.css'
 
-import  worshipvid from '../video/worship.mp4'
+const worshipMoments = [
+  { image: celebration, alt: 'A church member leading a song during a gathering' },
+  { image: worshipTeam, alt: 'Members of the worship team singing together' },
+  { image: worshipGathering, alt: 'Church members gathered around music during worship' },
+]
 
-import  member1 from '../Images/member1.jpg'
-
-import  member2 from '../Images/member2.jpg'
-
-import  member3 from '../Images/member3.jpg'
-import  member4 from '../Images/member4.jpg'
-
-
-
-const AboutUs = () => {
+const Worship = () => {
   return (
-    <>
-    
-    {/* <div style={{width:'80%'}}> */}
-    <div className="container" style={{marginTop:'3em', marginBottom:'5em'}}>
-      <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>Meet Our Worship Team</h1>
-      <h1>
-        <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-      </h1>
-      <h4 className="aboutUs" style={{textAlign: 'center', margin: 'auto',marginTop:'1em', width:'80%'}}>
-            "The trumpeters and musicians joined in unison to give praise and thanks to the LORD. 
-            Accompanied by trumpets, cymbals and other instruments, the singers raised their voices
-             in praise to the LORD and sang" - 2 Chronicles 5:13
-            </h4>
-    </div>
-    <div style={{marginTop:'2em',width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-            <Row style={{marginTop:'3em'}}>
-                <Col sm={4} style={{marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={cel4} alt="" style={{minWidth:"100%",maxWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', marginRight:'3em'}}/>
-                </Col>
-                <Col sm={4} style={{marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={worship} alt="" style={{minWidth:"100%",maxWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', marginRight:'3em'}}/>
-                </Col>
-                <Col sm={4} style={{marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={worship22} alt="" style={{minWidth:"100%",maxWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', marginRight:'3em'}}/>
-                </Col>
-                
-            </Row>
-    </div>
-    <div style={{ backgroundColor: '#F8F8F8', marginTop:'1em', paddingBottom:'1em' }}>
-        <div className="container" style={{marginTop:'3em', marginBottom:'4em'}}>
-            <h1 className="abt" style={{paddingTop:'1em',width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>Why We Value Music For God</h1>
-
-            <h1>
-                <hr className="hrline" style={{borderTop:'5px solid',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-            </h1>
-            <h6 className="aboutUs"style={{width: '100%', textAlign:'center', marginBottom:'2em', marginTop:'1em', fontSize:'1.5vw', color:'#444'}}>
-            {/* <hr style={{color:'#BF6122', borderTop:'10px solid', marginBottom:'1em', width:'25%'}}/> */}
-
-            Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laboris
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minsed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad min<br/><br/>
-            
-                    Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco lab<br/>orisSquare Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laborisSquare Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laboris
-            </h6>
+    <main className="worship-page">
+      <section className="worship-hero" aria-labelledby="worship-title">
+        <div className="worship-hero-copy">
+          <p className="worship-eyebrow">Worship ministry</p>
+          <h1 id="worship-title">Meet our worship team</h1>
+          <p>
+            Through music, singing and shared praise, our worship team helps bring
+            the church community together.
+          </p>
+          <Link className="worship-button" to="/contact">
+            Get in touch <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        </div>
-    <div style={{marginTop:'1em',width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
+        <img
+          className="worship-hero-image"
+          src={worshipWide}
+          alt="The worship team leading the congregation in song"
+        />
+      </section>
 
-            <Row style={{marginTop:'7em'}}>
-            <Col sm={6}>
-            <video width="620" controls >
-                    <source src={worshipvid} type="video/mp4" style={{minHeight:"230px",}}/>
-                    Your browser does not support HTML video.
-                </video>                   </Col>
-            <Col sm={6}style={{textAlign:'left', borderStyle:'double',borderTop:'2px solid', borderColor:"#554348"}}>
-                    <h1 style={{marginTop:"0.4em", marginLeft:'0.6em',marginBottom:'-0.2em', color:'#554348', fontWeight:'bolder', fontSize:'48px'}}>
-                    A typical Sunday, led by the worship team, full of praise and joy for the Lord
-                    </h1>
-              
-                </Col>
-                
-            </Row>
+      <aside className="worship-scripture" aria-label="Scripture reference">
+        <span className="worship-scripture-mark" aria-hidden="true">“</span>
+        <div>
+          <p className="worship-eyebrow">Praise and thanksgiving</p>
+          <p className="worship-scripture-reference">2 Chronicles 5:13</p>
         </div>
-        
-        
-        
-        <div className="container" style={{marginTop:'7em'}}>
-            <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>Worship Team Members</h1>
+      </aside>
 
-            <h1>
-                <hr className="hrline" style={{borderTop:'5px solid', paddingBottom:'1em', width:'10%', margin: 'auto', color:'#307672'}}></hr>
-            </h1>
-            <h6 className="aboutUs"style={{width: '100%', textAlign:'center',fontSize:'1.5vw', color:'#444'}}>
-            {/* <hr style={{color:'#BF6122', borderTop:'10px solid', marginBottom:'1em', width:'25%'}}/> */}
-
-            Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laboris
-            </h6>
-            <Row style={{marginTop:'3em'}}>
-                <div>
-                  
-                </div>
-                <Col sm={3} style={{marginBottom:'5em', marginTop:'3em'}}>
-                  
-                    <img src={member4} alt="" style={{maxWidth:"100%",minWidth:"100%", marginRight:'5em'}}/>
-                    
-                </Col>
-                <Col sm={3}>
-                    <img src={member2} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                <Col sm={3} style={{marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={member1} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                <Col sm={3}>
-                    <img src={member3} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                
-            </Row>
+      <section className="worship-gallery" aria-labelledby="worship-gallery-title">
+        <header className="worship-section-heading">
+          <p className="worship-eyebrow">Life in worship</p>
+          <h2 id="worship-gallery-title">Praising God together</h2>
+          <p>Some moments from worship and fellowship at Zukolwakhe Church.</p>
+        </header>
+        <div className="worship-gallery-grid">
+          {worshipMoments.map(({ image, alt }, index) => (
+            <figure className="worship-gallery-item" key={image}>
+              <img src={image} alt={alt} loading="lazy" />
+              <figcaption>0{index + 1}</figcaption>
+            </figure>
+          ))}
         </div>
-    </>
+      </section>
+
+      <section className="worship-video-section" aria-labelledby="worship-video-title">
+        <div className="worship-video-copy">
+          <p className="worship-eyebrow">A moment from Sunday</p>
+          <h2 id="worship-video-title">Worship in song</h2>
+          <p>Watch a moment of music and praise from a church gathering.</p>
+        </div>
+        <video controls preload="metadata" poster={worshipWide}>
+          <source src={worshipVideo} type="video/mp4" />
+          Your browser does not support HTML video.
+        </video>
+      </section>
+
+      <section className="worship-cta">
+        <div>
+          <p className="worship-eyebrow">Share your gifts</p>
+          <h2>Interested in worship or music?</h2>
+          <p>Contact the church to find out more.</p>
+        </div>
+        <Link className="worship-button worship-button-outline" to="/contact">
+          Contact us <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+    </main>
   )
 }
 
-export default AboutUs
+export default Worship

@@ -1,199 +1,84 @@
 import React from 'react'
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
+import { Link } from 'react-router-dom'
 import service from '../Images/zkservice.jpg'
-import kids from '../Images/kids.jpg'
-import zklworship from '../Images/worship2.jpg'
-import youth from '../Images/youth1.jpg'
-import lead from '../Images/lead.jpg'
-import  f1 from '../Images/fellowship1.jpg'
-import  f2 from '../Images/fellowship2.jpg'
+import worship from '../Images/worship2.jpg'
+import fellowship1 from '../Images/fellowship1.jpg'
+import fellowship2 from '../Images/fellowship2.jpg'
+import fellowship3 from '../Images/fellowship3.jpg'
+import fellowship4 from '../Images/fellowship4.jpg'
+import './AboutUs.css'
 
-import  f3 from '../Images/fellowship3.jpg'
-import  f4 from '../Images/fellowship4.jpg'
-
+const fellowshipPhotos = [
+  { image: fellowship1, alt: 'Church members gathered for a worship service' },
+  { image: fellowship2, alt: 'Church members praying and supporting one another' },
+  { image: fellowship3, alt: 'Church members spending time together' },
+  { image: fellowship4, alt: 'Members of the church community gathered together' },
+]
 
 const AboutUs = () => {
   return (
-    <>
-    
-    {/* <div style={{width:'80%'}}> */}
-    <div className="container" style={{marginTop:'3em', marginBottom:'5em'}}>
-      <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>About Our Church</h1>
-      <h1>
-        <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-      </h1>
-    </div>
-    <div style={{marginTop:'3em',width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-            <Row>
-                <Col sm={6}style={{textAlign:'left', borderStyle:'double',borderTop:'2px solid', borderColor:"#554348"}}>
-                    <h1 style={{marginTop:"0.4em", marginLeft:'0.6em',marginBottom:'-0.2em', color:'#554348', fontWeight:'bolder', fontSize:'48px'}}>
-                    ZukoLwakhe
-                    </h1>
-                    <h1 style={{marginLeft:'0.6em', color:'#554348', fontWeight:'bolder', fontSize:'48px'}}>
-                    Church
-                    </h1>
-                    <h4 className="aboutUs" style={{marginLeft:'1em',marginTop:'1em', color:'#222'}}>
-                    Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris<br/>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    </h4>
-                </Col>
-                <Col sm={6}>
-                    <img src={service} alt="" style={{maxWidth:"100%",minHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-            </Row>
-            <Row style={{marginTop:'7em'}}>
-            <Col sm={6}>
-                    <img src={service} alt="" style={{maxWidth:"100%",minHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-            <Col sm={6}style={{textAlign:'left', borderStyle:'double',borderTop:'2px solid', borderColor:"#a86b30"}}>
-                    <h1 style={{marginTop:"0.4em", marginLeft:'0.6em',marginBottom:'-0.2em', color:'#a86b30', fontWeight:'bolder', fontSize:'48px'}}>
-                    ZukoLwakhe
-                    </h1>
-                    <h1 style={{marginLeft:'0.6em', color:'#a86b30', fontWeight:'bolder', fontSize:'48px'}}>
-                    Church
-                    </h1>
-                    <h4 className="aboutUs" style={{marginLeft:'1em',marginTop:'1em', color:'#222'}}>
-                    Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris<br/>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    </h4>
-                </Col>
-                
-            </Row>
+    <main className="about-page">
+      <section className="about-hero">
+        <img
+          className="about-hero-image"
+          src={service}
+          alt="The Zukolwakhe church community gathered for a service"
+        />
+        <div className="about-hero-content">
+          <p className="about-eyebrow">Who we are</p>
+          <h1>A church family in Khayelitsha</h1>
+          <p>Growing together through the Gospel of Jesus.</p>
+          <div className="about-hero-actions">
+            <Link className="about-button about-button-primary" to="/mission">Our mission</Link>
+            <Link className="about-button about-button-secondary" to="/ministries">Explore ministries</Link>
+          </div>
         </div>
-        
-        
-        <div style={{ backgroundColor: '#F8F8F8', marginTop:'5em'}}>
-        <div className="container" style={{marginTop:'3em', marginBottom:'4em'}}>
-            <h1 className="abt" style={{paddingTop:'1em',width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>We Value Fellowship</h1>
+      </section>
 
-            <h1>
-                <hr className="hrline" style={{borderTop:'5px solid',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-            </h1>
-            <h6 className="aboutUs"style={{width: '100%', textAlign:'center', marginBottom:'2em', marginTop:'1em', fontSize:'1.5vw', color:'#444'}}>
-            {/* <hr style={{color:'#BF6122', borderTop:'10px solid', marginBottom:'1em', width:'25%'}}/> */}
-
-            Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laboris
-            </h6>
-            <Row style={{marginTop:'3em'}}>
-                
-                <Col sm={3} style={{marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={f1} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                <Col sm={3}>
-                    <img src={f3} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                <Col sm={3} style={{marginBottom:'5em', marginTop:'3em'}}>
-                    <img src={f2} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                <Col sm={3}>
-                    <img src={f4} alt="" style={{maxWidth:"100%", marginRight:'5em'}}/>
-                </Col>
-                
-            </Row>
+      <section className="about-story">
+        <div className="about-story-copy">
+          <p className="about-eyebrow">Our heart</p>
+          <h2>Faith that transforms lives</h2>
+          <p>
+            Zukolwakhe Church is rooted in Khayelitsha. Our heart is to see lives transformed
+            through the Gospel of Jesus, serving our community and growing together in faith.
+          </p>
+          <Link className="about-text-link" to="/mission">
+            Read our mission <span aria-hidden="true">→</span>
+          </Link>
         </div>
+        <div className="about-story-image">
+          <img src={worship} alt="The church congregation worshipping together" />
         </div>
-        <div className="container" style={{marginTop:'3em'}}>
-            <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>Our Commited Ministries</h1>
+      </section>
 
-            <h1>
-                <hr className="hrline" style={{borderTop:'5px solid', paddingBottom:'1em', width:'10%', margin: 'auto', color:'#307672'}}></hr>
-            </h1>
-            <h6 className="aboutUs"style={{width: '100%', textAlign:'center',fontSize:'1.5vw', color:'#444'}}>
-            {/* <hr style={{color:'#BF6122', borderTop:'10px solid', marginBottom:'1em', width:'25%'}}/> */}
-
-            Square Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                    sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                    magna aliqua. Ut enim ad minim veniam, quis nostrud
-                    exercitation ullamco laboris
-            </h6>
-            <Row style={{marginBottom:'2em', marginTop:'4em'}}>
-                
-            <Col sm={6} className="container" >
-            <div class="image-grid">
-              <img src={lead} alt="" className="imgobj" style={{minWidth: '100%', maxHeight:'350px', objectFit:'cover', objectPosition: '100% 0'}} />
-            </div>
-            <div style={{textAlign: 'center'}}>
-              <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Leadership</h1>
-              <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris
-              </p>
-              <div className="minButton" style={{textAlign: 'center', borderColor:'#307672'}}>
-              <a  href="/leaders" style={{textDecoration:"none", color:'#a86b30', textAlign: 'center', margin:'auto'}}>Leadership</a>
-              </div>
-            </div>
-        </Col>
-        <Col sm={6} className="container">
-            <div class="image-grid">
-                <img src={zklworship} alt="" style={{minWidth: '100%', maxHeight:'350px', objectFit:'cover', objectPosition: '100% 0'}} />           
-            </div>
-            <div style={{textAlign: 'center'}}>
-              <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Worship</h1>
-              <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris
-              </p>
-              <div className="minButton" style={{textAlign: 'center', borderColor:'#307672'}}>
-                <p style={{textAlign: 'center', margin:'auto'}}>Worship</p>
-              </div>
-            </div>
-        </Col>
-        
-        </Row>
-        <Row  style={{marginTop:'4em'}}>
-        <Col sm={6} className="container" >
-            <div class="image-grid">
-                <img src={youth} alt="" style={{minWidth: '100%', maxHeight:'350px', objectFit:'cover', objectPosition: '100% 0'}} />           
-            </div>
-            <div style={{textAlign: 'center'}}>
-              <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Youth</h1>
-              <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris
-              </p>
-              <div className="minButton" style={{textAlign: 'center', borderColor:'#307672'}}>
-                <p style={{textAlign: 'center', margin:'auto'}}>Youth</p>
-              </div>
-            </div>
-        </Col>
-        <Col sm={6} className="container">
-            <div class="image-grid">
-            <img src={kids} alt="" style={{minWidth: '100%', maxHeight:'350px',minHeight:'350px', objectFit:'cover', objectPosition: '100% 0'}}  />         
-            </div>
-            <div style={{textAlign: 'center'}}>
-              <h1 className="minHead" style={{textAlign: 'center', color: '#464646'}}>Kids</h1>
-              <p className="abt" style={{textAlign: 'center', color: '#464646'}}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, 
-                sed do eiusmod tempo ion ullamco laborisr incididunt ut labore et dolore
-                magna aliqua. Ut enim ad minim veniam, quis nostrud
-                exercitation ullamco laboris
-              </p>
-              <div className="minButton" style={{textAlign: 'center', borderColor:'#307672'}}>
-                <p style={{textAlign: 'center', margin:'auto'}}>Kids</p>
-              </div>
-            </div>
-        </Col>
-        </Row>
+      <section className="about-fellowship" aria-labelledby="about-fellowship-title">
+        <div className="about-section-heading">
+          <p className="about-eyebrow">Life together</p>
+          <h2 id="about-fellowship-title">We value fellowship</h2>
+          <p>We make space to gather, encourage one another and share life as a church community.</p>
         </div>
-    </>
+        <div className="about-fellowship-grid">
+          {fellowshipPhotos.map(({ image, alt }, index) => (
+            <figure className="about-fellowship-photo" key={image}>
+              <img src={image} alt={alt} loading="lazy" />
+              <figcaption>0{index + 1}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-next-step">
+        <div>
+          <p className="about-eyebrow">Find your place</p>
+          <h2>There’s room to grow together.</h2>
+          <p>Discover the ways to connect and serve in our church family.</p>
+        </div>
+        <Link className="about-button about-button-primary" to="/ministries">
+          Explore our ministries <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+    </main>
   )
 }
 

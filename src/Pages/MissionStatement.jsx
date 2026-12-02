@@ -1,52 +1,60 @@
 import React from 'react'
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
+import { Link } from 'react-router-dom'
 import africa from '../Images/africa.png'
-import WC from '../Images/WC.png'
 import ZA from '../Images/ZA.png'
-import { Fragment } from 'react';
+import WC from '../Images/WC.png'
+import './MissionStatement.css'
+
+const regions = [
+  { title: 'Africa', detail: 'Our continent', image: africa, alt: 'Outline map of Africa' },
+  { title: 'South Africa', detail: 'Our country', image: ZA, alt: 'Outline map of South Africa' },
+  { title: 'Western Cape', detail: 'Khayelitsha and beyond', image: WC, alt: 'Map of the Western Cape, with Khayelitsha marked' },
+]
+
 const MissionStatement = () => {
   return (
-    <Fragment> 
-    <div className="container" style={{marginTop:'3em'}}>
-      <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', color:"#a86b30",fontWeight: '100'}}>About Us</h1>
-      <h1>
-        <hr className="hrline" style={{borderTop:'5px solid',  width:'10%', margin: 'auto', color:'#E10600'}}></hr>
-      </h1>
-        <h3 className="missionStatement" style={{width: '100%', textAlign:'center', marginBottom:'2em', marginTop:'1em'}}>
-          {/* <hr style={{color:'#BF6122', borderTop:'10px solid', marginBottom:'1em', width:'25%'}}/> */}
+    <section className="mission-page" aria-labelledby="mission-page-title">
+      <div className="mission-page-inner">
+        <header className="mission-page-header">
+          <p className="mission-eyebrow">Our heart and calling</p>
+          <h1 className="abt" id="mission-page-title">About Us</h1>
+          <span className="mission-heading-rule" aria-hidden="true" />
+        </header>
 
-                To be a <span>local church</span> that transforms lives
-                <br/>
-                <span style={{fontSize:'3.5vw', color:'#a86b30'}}>Through the Gospel of Jesus</span>
-                <br/>
-                Amongst the people of Khayelitsha
-                <br/>
-                And Regions beyond
-            </h3>
-            
+        <div className="mission-statement-card">
+          <p className="mission-card-label">Our mission</p>
+          <p className="missionStatement">
+            To be a <span>local church</span> that transforms lives through the Gospel of Jesus,
+            amongst the people of Khayelitsha and regions beyond.
+          </p>
         </div>
-        <Container>
-          <Row style={{textAlign:'center', marginBottom:'5em'}}>
-            <Col sm={4} className="container">
-                <img src={africa} alt="First slide" style={{maxWidth: '70%',borderStyle:"groove", borderColor:"#554348"}}/>
-            </Col>
-            <Col sm={4} className="container">
-                <img src={ZA} alt="First slide" style={{maxWidth: '70%',borderStyle:"groove", borderColor:"#554348"}}/>
-            </Col>
-            <Col sm={4} className="container">
-                <img src={WC} alt="First slide" style={{maxWidth: '65%',borderStyle:"groove", borderColor:"#554348"}}/>
-            </Col>
-          </Row>
-          <Row>
-          <div className="minButton" style={{textAlign: 'center', margin:'auto', width:'250px', borderColor:'#554348'}}>
-                <p style={{textAlign: 'center', margin:'auto'}}><a href="/zukolwakhe" style={{textDecoration: 'none', color:'#554348'}}>Read More</a></p>
-              </div>
-          </Row>
-        </Container>
-        
-    </Fragment>
+
+        <div className="mission-reach">
+          <div className="mission-reach-heading">
+            <div>
+              <p className="mission-eyebrow">Rooted here, reaching beyond</p>
+              <h2>Our community and our wider home</h2>
+            </div>
+            <p>Our calling begins in Khayelitsha and reaches across the Western Cape, South Africa and beyond.</p>
+          </div>
+
+          <div className="mission-region-grid">
+            {regions.map(({ title, detail, image, alt }, index) => (
+              <article className="mission-region-card" key={title}>
+                <span className="mission-region-number">0{index + 1}</span>
+                <img src={image} alt={alt} />
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <Link className="mission-learn-more" to="/zukolwakhe">
+          Discover our church <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
   )
 }
 

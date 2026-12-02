@@ -1,60 +1,51 @@
-import React, { Fragment } from 'react'
-import Background from '.././Images/zklworshipbb.jpg'
-import corner from '../Images/zkl.png'
-import Carousel from 'react-bootstrap/Carousel';
-
+import React from 'react'
+import { Link } from 'react-router-dom'
+import worship from '../Images/worship2.jpg'
 import MissionStatement from './MissionStatement'
 import Ministries from './Ministries'
-import Events from './Events'
 import Form from '../Components/Form'
+import './Home.css'
+
 const Home = () => {
   return (
-    <Fragment>
-        <div style={{position: 'relative', color: 'white'}}>
-            <Carousel fade interval={2000} >
-                <Carousel.Item>
-                    <img src={corner} alt="First slide" style={{width: '100%'}}/>
-                    <div  className="homeText">
-                        <h1 style={{fontSize: '5vw', color: 'white', textShadow: '2px 2px black'}}>Zukolwakhe Church</h1>
-                        <h4 style={{textAlign: 'center', fontSize: '1.5vw', color: 'white', textShadow: '2px 2px black'}}>Welcome. Wamkelekile. Welkom.</h4>
-                    </div>
-                    {/* <Carousel.Caption>
-                        <h3>First slide label</h3>
-                        <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
-                    </Carousel.Caption> */}
-                </Carousel.Item>
-                <Carousel.Item>
-                    <img src={Background} alt="First slide" style={{width: '100%',objectFit:'cover',}}/>
-                    <div  className="homeText">
-                        <h1 style={{fontSize: '5vw', color: 'white', textShadow: '2px 2px black'}}>Zukolwakhe Church</h1>
-                        <h4 style={{textAlign: 'center', fontSize: '1.5vw', color: 'white', textShadow: '2px 2px black'}}>Grace To You</h4>
-                    </div>
-                    {/* <Carousel.Caption>
-                        <h3>First slide label</h3>
-                        <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
-                    </Carousel.Caption> */}
-                </Carousel.Item>
-            </Carousel>
+    <main className="home-page">
+      <section className="home-hero">
+        <img className="home-hero-image" src={worship} alt="The Zukolwakhe church community worshipping together" />
+        <div className="home-hero-content">
+          <p className="home-hero-eyebrow">A church family in Khayelitsha</p>
+          <h1>Zukolwakhe Church</h1>
+          <p className="home-hero-welcome">Welcome. Wamkelekile. Welkom.</p>
+          <p className="home-hero-description">Growing together through the Gospel of Jesus.</p>
+          <div className="home-hero-actions">
+            <Link className="home-button home-button-primary" to="/zukolwakhe">Discover our church</Link>
+            <Link className="home-button home-button-secondary" to="/events">What’s happening</Link>
+          </div>
+        </div>
+        <a className="home-hero-scroll" href="#home-about" aria-label="Scroll to learn about our church">
+          <span aria-hidden="true">↓</span>
+        </a>
+      </section>
 
-
-            <div  className="homeText">
-                <h1 style={{fontSize: '5vw', color: 'white', textShadow: '2px 2px black'}}>Zukolwakhe Church</h1>
-                <h4 style={{textAlign: 'center', fontSize: '1.5vw', color: 'white', textShadow: '2px 2px black'}}>Welcome. Wamkelekile. Welkom.</h4>
-            </div>
+      <section className="home-section home-mission" id="home-about">
+        <MissionStatement />
+      </section>
+      <section className="home-section home-ministries">
+        <Ministries />
+      </section>
+      <section className="home-events">
+        <div className="home-events-panel">
+          <div>
+            <p className="home-events-eyebrow">Life together</p>
+            <h2>There’s a place for you here.</h2>
+            <p>Join us for worship, fellowship and time together as a church family.</p>
+          </div>
+          <Link className="home-button home-events-button" to="/events">Explore our events <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="container">
-            <MissionStatement />
-        </div>
-        <div style={{width: '100%', marginBottom:'5em'}}>
-            <Ministries />
-        </div>
-        <div className="container">
-            <Events />
-        </div>
-        <div>
-            <Form />
-        </div>
-    </Fragment>
+      </section>
+      <section className="home-contact" id="home-contact">
+        <Form />
+      </section>
+    </main>
   )
 }
 

@@ -1,0 +1,214 @@
+.mission-page {
+  background: #f7f5f1;
+  color: #292b29;
+}
+
+.mission-page-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 4.5rem 24px 5rem;
+}
+
+.mission-page-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.mission-eyebrow {
+  margin-bottom: .65rem;
+  color: #83562f;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.mission-page .abt {
+  margin: 0;
+  color: #292b29;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.mission-heading-rule {
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 1.2rem auto 0;
+  background: #b7773e;
+}
+
+.mission-statement-card {
+  max-width: 930px;
+  margin: 0 auto 4.5rem;
+  padding: clamp(1.8rem, 5vw, 3.5rem);
+  border-left: 5px solid #b7773e;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(40, 35, 29, .07);
+  text-align: center;
+}
+
+.mission-card-label {
+  margin-bottom: .8rem;
+  color: #307672;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.mission-page .missionStatement {
+  max-width: 790px;
+  margin: 0 auto;
+  color: #3d403d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  line-height: 1.5;
+}
+
+.mission-page .missionStatement span {
+  color: #a86b30;
+  font-weight: 700;
+}
+
+.mission-reach {
+  margin-bottom: 3rem;
+}
+
+.mission-reach-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.6rem;
+}
+
+.mission-reach-heading .mission-eyebrow {
+  margin-bottom: .45rem;
+}
+
+.mission-reach-heading h2 {
+  margin: 0;
+  color: #292b29;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.mission-reach-heading > p {
+  max-width: 390px;
+  margin: 0;
+  color: #65635f;
+  font-size: .98rem;
+  line-height: 1.7;
+}
+
+.mission-region-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.mission-region-card {
+  position: relative;
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem 1.5rem;
+  border: 1px solid #e8e3dc;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .76);
+  text-align: center;
+}
+
+.mission-region-number {
+  position: absolute;
+  top: 1rem;
+  left: 1.2rem;
+  color: #a8a39c;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.mission-region-card img {
+  display: block;
+  width: min(100%, 220px);
+  height: 165px;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+
+.mission-region-card h3 {
+  margin: 0 0 .25rem;
+  color: #292b29;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mission-region-card p {
+  margin: 0;
+  color: #77736d;
+  font-size: .9rem;
+}
+
+.mission-learn-more {
+  display: flex;
+  width: fit-content;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin: 0 auto;
+  padding: .8rem 1.3rem;
+  border: 1px solid #307672;
+  border-radius: 3px;
+  color: #307672;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.mission-learn-more:hover,
+.mission-learn-more:focus-visible {
+  background: #307672;
+  color: #fff;
+}
+
+@media (max-width: 767.98px) {
+  .mission-page-inner {
+    padding: 3rem 20px;
+  }
+
+  .mission-statement-card {
+    margin-bottom: 3rem;
+    padding: 1.8rem 1.3rem;
+  }
+
+  .mission-reach-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .mission-region-grid {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+  }
+
+  .mission-region-card {
+    min-height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-learn-more {
+    transition: none;
+  }
+}

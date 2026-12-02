@@ -1,178 +1,106 @@
 import React from 'react'
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
+import { Link } from 'react-router-dom'
 import service from '../Images/zkservice.jpg'
-import khanyisa2 from '../Images/khanyisa2.jpg'
 import khanyisa1 from '../Images/khanyisa1.jpg'
+import khanyisa2 from '../Images/khanyisa2.jpg'
 import khanyisa3 from '../Images/Khanyisa3.jpeg'
-import  cel2 from '../Images/celebration2.jpg'
-import  cel6 from '../Images/celebratoin6.jpg'
-import  bye1 from '../Images/bye1.jpg'
-import  bye2 from '../Images/bye2.jpg'
-import  bye3 from '../Images/bye3.jpg'
-import  bye5 from '../Images/bye5.jpg'
-import  bye6 from '../Images/bye6.jpg'
-import celebration1 from '../video/celebration.mp4'
+import celebration2 from '../Images/celebration2.jpg'
+import celebration6 from '../Images/celebratoin6.jpg'
+import farewell1 from '../Images/bye1.jpg'
+import farewell2 from '../Images/bye2.jpg'
+import farewell3 from '../Images/bye3.jpg'
+import farewell5 from '../Images/bye5.jpg'
+import farewell6 from '../Images/bye6.jpg'
+import celebrationVideo from '../video/celebration.mp4'
+import './OurEvents.css'
 
+const eventHighlights = [
+  {
+    title: "Celebrating Pastor and Mam' Gcilishe's work",
+    date: '21 April 2022',
+    dateTime: '2022-04-21',
+    description: "A gathering to celebrate and give thanks for the work of Pastor and Mam' Gcilishe.",
+    photos: [
+      { src: celebration6, alt: "Pastor and Mam' Gcilishe at their celebration" },
+      { src: celebration2, alt: 'Church members gathered to celebrate together' },
+      { src: service, alt: 'The church community gathered for a service' },
+    ],
+    video: celebrationVideo,
+  },
+  {
+    title: 'Fellowshipping with Khanyisa Community Church',
+    date: '21 April 2022',
+    dateTime: '2022-04-21',
+    description: 'A joint service bringing the Zukolwakhe and Khanyisa church communities together.',
+    photos: [
+      { src: service, alt: 'Members of both church communities gathered for a joint service' },
+      { src: khanyisa3, alt: 'Church members sharing a meal together' },
+      { src: khanyisa2, alt: 'Church members gathered in fellowship' },
+      { src: khanyisa1, alt: 'Members of the Khanyisa church community' },
+    ],
+  },
+  {
+    title: 'Farewell to Gabriel and Ingrid',
+    date: '21 April 2022',
+    dateTime: '2022-04-21',
+    description: 'Wishing Gabriel, Ingrid and their children blessings and a safe journey as they resettle back home.',
+    photos: [
+      { src: farewell6, alt: 'Gabriel, Ingrid and their children' },
+      { src: farewell2, alt: 'Church members gathered to share farewell wishes' },
+      { src: farewell3, alt: 'Church members spending time together' },
+      { src: farewell5, alt: 'Members of the church community at the farewell' },
+      { src: farewell1, alt: 'Church members gathered in fellowship' },
+    ],
+  },
+]
 
 const OurEvents = () => {
   return (
-    <>
-    
-    {/* <div style={{width:'80%'}}> */}
-    {/* <div className="container" style={{marginTop:'8em'}}>
-      <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>Recent and Upcoming Events</h1>
-      <h1>
-        <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em', fontWeight:'bolder',  width:'10%', margin: 'auto', color:'#307672'}}></hr>
-      </h1>
-    </div> */}
-    <div style={{marginTop:'5em'}}>
-      <div className="container" style={{marginTop:'3em', marginBottom:'5em', width:'80%'}}>
-        {/* <h1>
-            <hr className="hrline" style={{borderTop:'2px solid',paddingBottom:'1em',  width:'55%', margin: 'auto', color:'#a86b30', marginTop:'2em'}}></hr>
-        </h1> */}
-        <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>
-          Celebrating Pastor and Mam' Gcilishe's work
-        </h1>
-              
-        <h1>
-          <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#a86b30'}}></hr>
-        </h1>
+    <main className="event-archive">
+      <header className="event-archive-header">
+        <p className="event-archive-eyebrow">Memories and milestones</p>
+        <h1>Life together, through the years</h1>
+        <p>Celebrations, shared worship and moments of fellowship from our church community.</p>
+      </header>
 
-        <h4 className="eventStatement" style={{textAlign: 'center', margin: 'auto',marginTop:'1em', width:'90%'}}>
-            "Lorem ipsum sit amet, consectetur tempor incididunt ut labore
-            et dolore magna. Ut enim ad minim veniam, quis nostrudris nisi ut
-            a occaeca, sunt in culpa mollit anim id est laborum."
-        </h4>
-            
-          <Row style={{marginTop:"6em"}}>
-          <Col sm={4}style={{textAlign:'left', borderStyle:"double", borderColor:"#554348"}}>
-                    
-                    <h1 style={{textAlign:'center',marginTop:"2.5em", color:'#554348', fontWeight:'bolder', fontSize:'62'}}>
-                      21 April 2022
-                    </h1>
-                    
-                </Col>
-                <Col sm={4}>
-            <img src={cel6} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",maxHeight:"300px",minHeight:"300px",objectFit:'cover', marginRight:'3em'}}/>
-            </Col>
-            
-            <Col sm={4}>
-            <img src={cel2} alt="First slide" style={{maxWidth:"100%",minHeight:"230px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-            </Col>
-          </Row>
-          <Row style={{marginTop:"2em"}}>
-          <Col sm={6} >
-            <video width="600" controls >
-                    <source src={celebration1} type="video/mp4" style={{minHeight:"230px",}}/>
-                    Your browser does not support HTML video.
-                </video>            </Col>
-            
-            <Col sm={6}>
-            <img src={service} alt="First slide" style={{maxWidth:"100%",minHeight:"330px",objectFit:'cover', marginRight:'3em'}}/>
-            </Col>            
-          </Row>
-    </div>
-    <div style={{marginTop:'5em'}}>
-    <div style={{width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-    <h1>
-          <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#a86b30'}}></hr>
-        </h1>
-    <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>
-          Fellowshipping With Other Churches
-        </h1>
-            <Row style={{paddingTop:'4em'}}>
-                <Col sm={6}style={{textAlign:'left', borderStyle:"double", borderColor:"#554348"}}>
-                    <h1 style={{marginLeft:'0.6em', color:'#554348', fontWeight:'bolder', fontSize:'62px'}}>
-                    Joint Service With Khanyisa Community Church
-                    </h1>
-                    <br />
-                    <h6 style={{marginLeft:'1em', color:'#554348', fontWeight:'bolder', fontSize:'32px'}}>
-                      21 April 2022
-                    </h6>
-                    
-                </Col>
-                <Col sm={6}>
-                    <img src={service} alt="First slide" style={{maxWidth:"100%",minHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-            </Row>
-            <Row style={{marginTop:"2em",paddingBottom:'5em'}}>
-                <Col sm={4}>
-                    <img src={khanyisa3} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', marginRight:'3em'}}/>
-                </Col>
-            <Col sm={4}>
-                    <img src={khanyisa2} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-                <Col sm={4}>
-                    <img src={khanyisa1} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-                
-            </Row>
-    </div>
-    </div>
+      <div className="event-archive-list">
+        {eventHighlights.map(({ title, date, dateTime, description, photos, video }, index) => (
+          <article className="event-story" key={title}>
+            <header className="event-story-header">
+              <span className="event-story-number">0{index + 1}</span>
+              <div>
+                <p className="event-story-eyebrow">Church highlight</p>
+                <h2>{title}</h2>
+                <time dateTime={dateTime}>{date}</time>
+              </div>
+            </header>
 
+            <p className="event-story-description">{description}</p>
 
-
-
-    <div style={{marginTop:'2em'}}>
-    <div style={{width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-    <h1>
-          <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#a86b30'}}></hr>
-        </h1>
-    <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>
-          Bidding Farewell to Gabe and Ingrit
-        </h1>
-            <Row style={{paddingTop:'4em'}}>
-            <Col sm={4}>
-                    <img src={bye6} alt="First slide" style={{maxWidth:"100%",minHeight:"390px",objectFit:'cover', marginRight:'3em'}}/>
-                </Col>
-                <Col sm={4}style={{textAlign:'center', borderStyle:"double", borderColor:"#554348"}}>
-                    <h1 style={{marginLeft:'0.6em', color:'#554348', fontWeight:'bolder', fontSize:'32'}}>
-                    Wishing<br/> <span style={{color:'#a86b30'}}>Gabriel and Ingrid,  and kids,</span><br/> blessings and a safe journey as they resettle back home
-                    </h1>
-
-                    <br />
-                    <h6 style={{marginLeft:'1em', color:'#554348', fontWeight:'bolder', fontSize:'32px'}}>
-                      21 April 2022
-                    </h6>
-                    
-                </Col>
-                <Col sm={4}>
-                    <img src={bye2} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', marginRight:'3em'}}/>
-                </Col>
-                
-                
-            </Row>
-            <Row style={{marginTop:"2em",paddingBottom:'5em'}}>
-            <Col sm={4}>
-                    <img src={bye3} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-                
-            
-                <Col sm={4}>
-                    <img src={bye5} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-                <Col sm={4}>
-                    <img src={bye1} alt="First slide" style={{maxWidth:"100%",minWidth:"100%",minHeight:"390px",maxHeight:"390px",objectFit:'cover', objectPosition: '100% 0', marginRight:'3em'}}/>
-                </Col>
-                
-            </Row>
-    </div>
-    </div>
-    <div style={{marginTop:'2em'}}>
-      <div style={{width:'80%', marginBottom:'4em', margin:'auto', textAlign:"center"}}>
-        <h1>
-          <hr className="hrline" style={{borderTop:'5px solid',paddingBottom:'1em',  width:'10%', margin: 'auto', color:'#a86b30'}}></hr>
-        </h1>
-        <h1 className="abt" style={{width: '100%', textAlign:'center', fontSize: '3vw', fontWeight: 'bolder',color:'#a86b30'}}>
-          No upcoming events for now...
-        </h1>
+            <div className="event-story-gallery">
+              {photos.map(({ src, alt }) => (
+                <img src={src} alt={alt} loading="lazy" key={src} />
+              ))}
+              {video && (
+                <video controls preload="metadata" poster={celebration6}>
+                  <source src={video} type="video/mp4" />
+                  Your browser does not support HTML video.
+                </video>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
-    </div>
-    
-            {/*  */}
+
+      <section className="event-archive-upcoming" aria-labelledby="event-upcoming-title">
+        <div>
+          <p className="event-archive-eyebrow">Looking ahead</p>
+          <h2 id="event-upcoming-title">No upcoming events for now</h2>
+          <p>Please check back for future gatherings and announcements.</p>
         </div>
-    </>
+        <Link className="event-archive-contact" to="/contact">Contact us</Link>
+      </section>
+    </main>
   )
 }
 
